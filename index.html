@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>محاضرة 6 - تدريب PAD المتقدم | Sunshine T Academy</title>
+<style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:20px; }
+    h1 { text-align:center; color:#38bdf8; }
+    .tabs { display:flex; justify-content:center; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+    .tab-btn { padding:10px 18px; background:#1e293b; border:1px solid #334155; color:#e2e8f0; border-radius:8px; cursor:pointer; }
+    .tab-btn.active { background:#38bdf8; color:#0f172a; font-weight:bold; }
+    .section { display:none; background:#1e293b; padding:20px; border-radius:12px; max-width:900px; margin:auto; }
+    .section.active { display:block; }
+    .instructions { background:#0f172a; border-right:4px solid #38bdf8; padding:12px; margin-bottom:15px; font-size:14px; line-height:1.8; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { border:1px solid #334155; padding:8px; text-align:center; }
+    th { background:#334155; }
+    .scroll-box { max-height:180px; overflow-y:auto; border:2px solid #38bdf8; border-radius:8px; }
+    .btn { padding:8px 16px; background:#38bdf8; color:#0f172a; border:none; border-radius:6px; cursor:pointer; font-weight:bold; margin-top:10px; }
+    .btn:hover { background:#0ea5e9; }
+    .pdf-icon { cursor:pointer; font-size:20px; }
+    .hidden { display:none !important; }
+    .log { background:#000; color:#4ade80; padding:10px; font-size:13px; border-radius:6px; margin-top:10px; height:80px; overflow-y:auto; font-family:monospace; }
+    .name-cell { font-weight:bold; color:#facc15; }
+</style>
+</head>
+<body>
+
+<h1>🎓 المحاضرة 6 — تدريب PAD المتقدم</h1>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="showTab(1)">1️⃣ Scroll</button>
+    <button class="tab-btn" onclick="showTab(2)">2️⃣ Dynamic ID</button>
+    <button class="tab-btn" onclick="showTab(3)">3️⃣ PDF Finder</button>
+    <button class="tab-btn" onclick="showTab(4)">4️⃣ Load More</button>
+    <button class="tab-btn" onclick="showTab(5)">5️⃣ تحدي نهائي</button>
+</div>
+
+<!-- ==================== TAB 1: SCROLL ==================== -->
+<div class="section active" id="tab1">
+    <h2>تحدي 1: Scroll Container (18 صف، يظهر 5 فقط)</h2>
+    <div class="instructions">
+        📌 المطلوب: استخرج كل الـ18 صف بدون سكرول يدوي.<br>
+        💡 جرب: <code>Run JavaScript</code> → <code>document.querySelectorAll('.scroll-row')</code><br>
+        هل النتيجة 18 صف؟ لو آه، ده يثبت إنه Static Scroll (Type A).
+    </div>
+    <div class="scroll-box">
+        <table id="scrollTable"></table>
+    </div>
+    <button class="btn" onclick="fillScrollTable()">🔄 إعادة توليد البيانات</button>
+</div>
+
+<!-- ==================== TAB 2: DYNAMIC ID ==================== -->
+<div class="section" id="tab2">
+    <h2>تحدي 2: أزرار بـ ID عشوائي كل مرة</h2>
+    <div class="instructions">
+        📌 المطلوب: اضغط على زرار "Download" باستخدام Selector لا يعتمد على الـ ID.<br>
+        💡 جرب Selector: <code>button[title='Download']</code> بدل الـ ID.
+    </div>
+    <div id="dynamicButtons"></div>
+    <button class="btn" onclick="regenerateIds()">🔄 غيّر الـ IDs (محاكاة Refresh)</button>
+    <div class="log" id="log2"></div>
+</div>
+
+<!-- ==================== TAB 3: PDF FINDER ==================== -->
+<div class="section" id="tab3">
+    <h2>تحدي 3: دور على الملف الصح باسمه (ترتيب عشوائي)</h2>
+    <div class="instructions">
+        📌 المطلوب: اضغط على أيقونة 📄 اللي في نفس صف كلمة <b>"عقد الإيجار"</b> بس، بغض النظر عن ترتيبها.<br>
+        💡 استخدم JavaScript: دور على الصف اللي فيه النص، وادوس على الأيقونة اللي جنبه.
+    </div>
+    <table id="pdfTable"></table>
+    <button class="btn" onclick="shufflePdfTable()">🔀 اخلط الترتيب</button>
+    <div class="log" id="log3"></div>
+</div>
+
+<!-- ==================== TAB 4: LOAD MORE ==================== -->
+<div class="section" id="tab4">
+    <h2>تحدي 4: زرار "تحميل المزيد" (يختفي في الآخر)</h2>
+    <div class="instructions">
+        📌 المطلوب: اعمل Loop يضغط "Hent flere" لحد ما يختفي، وبعد كل ضغطة استخرج الصفوف الجديدة فقط.<br>
+        💡 استخدم: <code>If web page contains element</code> → Loop → Extract data.
+    </div>
+    <table id="loadMoreTable"></table>
+    <button class="btn" id="loadMoreBtn" onclick="loadMore()">⬇️ Hent flere afgørelser</button>
+</div>
+
+<!-- ==================== TAB 5: FINAL CHALLENGE ==================== -->
+<div class="section" id="tab5">
+    <h2>🏆 التحدي النهائي: دمج كل حاجة</h2>
+    <div class="instructions">
+        📌 المطلوب الكامل:<br>
+        1. اضغط "Load More" لحد ما يخلص<br>
+        2. استخرج كل الصفوف (بدون تكرار) في MasterTable<br>
+        3. دور على الصف اللي فيه اسم "تقرير نهائي" واضغط على أيقونة PDF بتاعته<br>
+        4. سمّي الملف: <code>[تاريخ اليوم]_[اسم أول صف].xlsx</code>
+    </div>
+    <table id="finalTable"></table>
+    <button class="btn" id="finalLoadBtn" onclick="finalLoadMore()">⬇️ Load More</button>
+    <div class="log" id="log5"></div>
+</div>
+
+<script>
+function showTab(n){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('tab'+n).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// ---------- TAB 1: SCROLL ----------
+function fillScrollTable(){
+    let html = '<tr><th>#</th><th>القرار</th><th>التاريخ</th></tr>';
+    for(let i=1;i<=18;i++){
+        html += `<tr class="scroll-row"><td>${i}</td><td>قرار رقم ${i}</td><td>2025-01-${(i<10?'0':'')+i}</td></tr>`;
+    }
+    document.getElementById('scrollTable').innerHTML = html;
+}
+fillScrollTable();
+
+// ---------- TAB 2: DYNAMIC ID ----------
+function randId(){ return 'radix-' + Math.random().toString(36).substring(2,8); }
+function regenerateIds(){
+    let id1 = randId(), id2 = randId();
+    document.getElementById('dynamicButtons').innerHTML = `
+        <button id="${id1}" title="Download" onclick="log2('✅ تم الضغط بنجاح على زرار: ' + this.id)">تحميل الملف 1</button>
+        <button id="${id2}" title="Cancel" onclick="log2('❌ ده زرار الإلغاء، مش المطلوب!')">إلغاء</button>
+    `;
+    log2('🔄 تم تغيير الـ IDs: ' + id1 + ' / ' + id2);
+}
+function log2(msg){
+    document.getElementById('log2').innerHTML += msg + '<br>';
+}
+regenerateIds();
+
+// ---------- TAB 3: PDF FINDER ----------
+let pdfData = [
+    {name:'عقد الإيجار', file:'contract.pdf'},
+    {name:'تقرير مالي', file:'finance.pdf'},
+    {name:'محضر اجتماع', file:'meeting.pdf'},
+    {name:'فاتورة كهرباء', file:'bill.pdf'}
+];
+function renderPdfTable(){
+    let html = '<tr><th>الاسم</th><th>النوع</th><th>ملف</th><th>تحميل</th></tr>';
+    pdfData.forEach(row=>{
+        html += `<tr>
+            <td class="name-cell">${row.name}</td>
+            <td>PDF</td>
+            <td>${row.file}</td>
+            <td><span class="pdf-icon" onclick="log3('✅ تم فتح: ${row.name}')">📄</span></td>
+        </tr>`;
+    });
+    document.getElementById('pdfTable').innerHTML = html;
+}
+function shufflePdfTable(){
+    pdfData.sort(()=>Math.random()-0.5);
+    renderPdfTable();
+    log3('🔀 تم تغيير الترتيب');
+}
+function log3(msg){
+    document.getElementById('log3').innerHTML += msg + '<br>';
+}
+renderPdfTable();
+
+// ---------- TAB 4: LOAD MORE ----------
+let loadedCount = 0;
+const totalRows = 18;
+function renderLoadMoreTable(){
+    let html = '<tr><th>#</th><th>القرار</th></tr>';
+    for(let i=1;i<=loadedCount;i++){
+        html += `<tr><td>${i}</td><td>قرار محمّل رقم ${i}</td></tr>`;
+    }
+    document.getElementById('loadMoreTable').innerHTML = html;
+}
+function loadMore(){
+    loadedCount = Math.min(loadedCount+5, totalRows);
+    renderLoadMoreTable();
+    if(loadedCount >= totalRows){
+        document.getElementById('loadMoreBtn').classList.add('hidden');
+    }
+}
+loadMore();
+
+// ---------- TAB 5: FINAL CHALLENGE ----------
+let finalCount = 0;
+const finalTotal = 13;
+let finalNames = ['بيانات أولية','تقرير شهري','فاتورة','تقرير نهائي','محضر','ملخص'];
+function renderFinalTable(){
+    let html = '<tr><th>#</th><th>الاسم</th><th>PDF</th></tr>';
+    for(let i=1;i<=finalCount;i++){
+        let name = finalNames[i % finalNames.length] + ' ' + i;
+        html += `<tr><td>${i}</td><td class="name-cell">${name}</td>
+                 <td><span class="pdf-icon" onclick="log5('✅ فتح ملف: ${name}')">📄</span></td></tr>`;
+    }
+    document.getElementById('finalTable').innerHTML = html;
+}
+function finalLoadMore(){
+    finalCount = Math.min(finalCount+4, finalTotal);
+    renderFinalTable();
+    if(finalCount >= finalTotal){
+        document.getElementById('finalLoadBtn').classList.add('hidden');
+        log5('🏁 انتهت كل الصفحات — دلوقتي استخرج البيانات كلها!');
+    }
+}
+function log5(msg){
+    document.getElementById('log5').innerHTML += msg + '<br>';
+}
+finalLoadMore();
+</script>
+
+</body>
+</html>
